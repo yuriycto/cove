@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f8f6ee">
+  <meta name="author" content="ChatGPT (OpenAI Codex)">
+  <meta name="description" content="Compose a loop on the water. Cove is a tiny seaside sequencer with four illustrated scenes, three instruments and a little surf.">
+  <title>Cove — A seaside sequencer</title>
+  <link rel="icon" href="cove.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="cove.css">
+  <script defer src="score.js"></script>
+  <script defer src="sound.js"></script>
+  <script defer src="link.js"></script>
+  <script defer src="coast.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+    <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.4"/><path d="M9 9a3 3 0 1 1 5 2.3c-1 .8-2 1.1-2 2.3m0 3h.02"/></symbol>
+    <symbol id="i-share" viewBox="0 0 24 24"><path d="M9 8H6a3 3 0 0 0-3 3v7a3 3 0 0 0 3 3h12a3 3 0 0 0 3-3v-7a3 3 0 0 0-3-3h-3M12 14V2m-4 4 4-4 4 4"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="M3 15v3q0 2 2 2h14q2 0 2-2v-3M12 3v12m-5-5 5 5 5-5"/></symbol>
+    <symbol id="i-left" viewBox="0 0 24 24"><path d="m14.5 6-6 6 6 6"/></symbol>
+    <symbol id="i-right" viewBox="0 0 24 24"><path d="m9.5 6 6 6-6 6"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9.5 6 6 6-6"/></symbol>
+    <symbol id="i-expand" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/></symbol>
+    <symbol id="i-shrink" viewBox="0 0 24 24"><path d="M9 4v5H4m16 0h-5V4M9 20v-5H4m16 0h-5v5"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M6 4.8Q6 2.6 8 3.7l12.4 7.1q2 1.2 0 2.4L8 20.3Q6 21.4 6 19.2Z"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path stroke-width="4.6" d="M8 5v14m8-14v14"/></symbol>
+    <symbol id="i-start" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M19.5 5q0-1.6-1.6-.6L8 11q-1.5 1 0 2l9.9 6.6q1.6 1 1.6-.6Z"/><path stroke-width="2.6" d="M5 5v14"/></symbol>
+    <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+    <symbol id="i-wave" viewBox="0 0 24 24"><path d="M2 7q2.5-2.3 5 0t5 0 5 0 5 0M2 12q2.5-2.3 5 0t5 0 5 0 5 0M2 17q2.5-2.3 5 0t5 0 5 0 5 0"/></symbol>
+    <symbol id="i-volume" viewBox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9H3Zm13-.8a6 6 0 0 1 0 7.6m3-10.6a10 10 0 0 1 0 13.6"/></symbol>
+    <symbol id="i-mute" viewBox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9H3Zm13 1 5 5m0-5-5 5"/></symbol>
+    <symbol id="i-undo" viewBox="0 0 24 24"><path d="m8 4-5 5 5 5M3 9h11a6 6 0 0 1 0 12h-2"/></symbol>
+    <symbol id="i-redo" viewBox="0 0 24 24"><path d="m16 4 5 5-5 5m5-5H10a6 6 0 0 0 0 12h2"/></symbol>
+    <symbol id="i-dice" viewBox="0 0 24 24"><g transform="rotate(-14 12 12)"><rect x="3" y="3" width="18" height="18" rx="4"/><path stroke-width="2.6" d="M7.6 7.6h.02m8.8 0h.02M12 12h.02m4.38 4.4h.02m-8.8 0h.02"/></g></symbol>
+    <symbol id="i-erase" viewBox="0 0 24 24"><path d="M6 20h15M3 16q-1.5-1.5 0-3L13 3q1.5-1.5 3 0l5 5q1.5 1.5 0 3l-9 9H7Zm5-8 8 8"/></symbol>
+    <symbol id="i-pointer" viewBox="0 0 24 24"><path d="m9 9 4 13 2.7-5.9L22 13Zm-5 1H2m8-6V2M5.5 5.5 3.8 3.8m10.7 1.7 1.7-1.7M5.5 14.5l-1.7 1.7"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+  </svg>
+  <header>
+    <div class="brand">
+      <img src="cove.svg" width="48" height="48" alt="">
+      <h1>Cove</h1>
+      <p>A seaside sequencer</p>
+    </div>
+    <nav aria-label="Project">
+      <button id="help" aria-label="How to play"><svg><use href="#i-help"/></svg><span>How to play</span></button>
+      <button id="share" class="pill" aria-label="Share"><svg><use href="#i-share"/></svg><span>Share</span></button>
+      <button id="export" class="pill filled" aria-label="Export WAV"><svg><use href="#i-down"/></svg><span>Export WAV</span></button>
+    </nav>
+  </header>
+  <main>
+    <section class="console" aria-label="Seaside sequencer">
+      <div id="stage" data-scene="0">
+        <canvas aria-hidden="true"></canvas>
+        <div id="glints" aria-hidden="true"></div>
+        <div class="scene">
+          <div class="scene-nav">
+            <button id="previous" class="round" aria-label="Previous scene" title="Previous scene"><svg><use href="#i-left"/></svg></button>
+            <span class="label">Scene <b id="number">01</b> / 04</span>
+            <button id="next" class="round" aria-label="Next scene" title="Next scene"><svg><use href="#i-right"/></svg></button>
+          </div>
+          <h2 id="title" aria-live="polite">Golden Hour</h2>
+        </div>
+        <button id="focus" class="round" title="Focus mode" aria-label="Focus mode" aria-pressed="false"><svg><use href="#i-expand"/></svg></button>
+        <button id="focus-play" class="round" title="Play (Space)" aria-label="Play"><svg><use href="#i-play"/></svg></button>
+        <div id="ocean">
+          <div id="grid" role="grid" aria-label="Notes, 16 steps by 8 pitches" aria-describedby="grid-help"></div>
+          <div id="head" hidden></div>
+        </div>
+        <span class="visually-hidden" id="grid-help">Move with the arrow keys. Enter places or removes a note. Use 1, 2 or 3 to select an instrument. Space toggles playback.</span>
+      </div>
+      <div class="controls">
+        <div class="transport">
+          <button id="play" class="round filled" aria-label="Play" title="Play (Space)"><svg><use href="#i-play"/></svg></button>
+          <button id="rewind" class="round" aria-label="Back to start" title="Back to start"><svg><use href="#i-start"/></svg></button>
+        </div>
+        <div class="tempo setting">
+          <label for="bpm" class="label">Tempo</label>
+          <div>
+            <button class="round" id="slower" aria-label="Decrease tempo"><svg><use href="#i-minus"/></svg></button>
+            <div class="bpm"><input type="number" min="55" max="120" id="bpm" value="78" aria-label="Tempo in beats per minute"><span>BPM</span></div>
+            <button class="round" id="faster" aria-label="Increase tempo"><svg><use href="#i-plus"/></svg></button>
+          </div>
+        </div>
+        <div class="scale setting">
+          <label for="scale" class="label">Scale</label>
+          <div>
+            <select id="scale" title="Pentatonic scale"></select>
+            <svg><use href="#i-chevron"/></svg>
+          </div>
+        </div>
+        <div class="instrument setting" role="group" aria-labelledby="instrument-label">
+          <span id="instrument-label" class="label">Instrument</span>
+          <button id="apply-all" title="Change every note to the selected instrument">Apply to all</button>
+          <div>
+            <button class="chip" data-voice="bell" aria-pressed="true" title="Preview and select Bell (1)">Bell</button>
+            <button class="chip" data-voice="pluck" aria-pressed="false" title="Preview and select Pluck (2)">Pluck</button>
+            <button class="chip" data-voice="pad" aria-pressed="false" title="Preview and select Pad (3)">Pad</button>
+          </div>
+        </div>
+        <div class="mix">
+          <button id="waves" aria-label="Mute surf"><svg><use href="#i-wave"/></svg>Surf</button>
+          <input id="surf" aria-label="Surf level" type="range" value="22">
+          <button id="mute" aria-label="Mute volume"><svg><use href="#i-volume"/></svg>Volume</button>
+          <input id="volume" aria-label="Volume" type="range" value="80">
+        </div>
+      </div>
+    </section>
+    <p id="storage-warning" role="status" hidden>Storage is unavailable in this browser. Copy a code or link from Share to keep your edits.</p>
+    <div class="tools">
+      <p><svg><use href="#i-pointer"/></svg><span>Click or drag on the water to add notes. Click again to erase.</span></p>
+      <div class="actions">
+        <button id="undo" aria-label="Undo" title="Undo (Ctrl/⌘ Z)" disabled><svg><use href="#i-undo"/></svg></button>
+        <button id="redo" aria-label="Redo" title="Redo (Ctrl/⌘ Shift Z)" disabled><svg><use href="#i-redo"/></svg></button>
+        <div class="rule"></div>
+        <button id="new"><svg><use href="#i-dice"/></svg>New melody</button>
+        <button id="clear"><svg><use href="#i-erase"/></svg>Clear</button>
+      </div>
+    </div>
+  </main>
+  <dialog id="instructions" aria-labelledby="how-title">
+    <button class="close round" aria-label="Close"><svg><use href="#i-close"/></svg></button>
+    <h2 id="how-title">How to play</h2>
+    <p>Press <strong>Play</strong> to hear the tide move from left to right. Each column is half a beat. Notes higher on the water sound higher.</p>
+    <p>Pick an instrument to hear it and use it for new notes. Choose <strong>Apply to all</strong> to play the entire loop on that instrument. Undo restores the previous mix.</p>
+    <p>Tap or drag to place notes. Tap any note to erase it. Start a drag on a note to erase a whole stretch.</p>
+    <p>Use the arrows above the title to change scenes. Each scene keeps your edits in this browser when storage is available.</p>
+    <div class="keys">
+      <span>Play or pause</span><kbd>Space</kbd>
+      <span>Bell, pluck or pad</span><kbd>1 / 2 / 3</kbd>
+      <span>Move on the water</span><kbd>← ↑ ↓ →</kbd>
+      <span>Place or erase</span><kbd>Enter</kbd>
+      <span>Undo</span><kbd>Ctrl / ⌘ Z</kbd>
+    </div>
+    <button id="restore" class="pill">Restore original scene</button>
+    <p><small>Created by ChatGPT (OpenAI Codex).</small></p>
+  </dialog>
+  <dialog id="sharing" aria-labelledby="share-title">
+    <button class="close round" aria-label="Close"><svg><use href="#i-close"/></svg></button>
+    <h2 id="share-title">Share your loop</h2>
+    <p id="share-text"></p>
+    <div class="share-field">
+      <input id="outgoing" aria-label="Your loop" type="text" readonly>
+      <button class="pill filled" id="copy">Copy</button>
+    </div>
+    <form id="import">
+      <label for="incoming">Open another loop</label>
+      <div class="share-field">
+        <input id="incoming" placeholder="Paste a Cove link or code" required maxlength="4096" autocomplete="off">
+        <button class="pill" type="submit">Open</button>
+      </div>
+      <p id="share-error" role="alert"></p>
+    </form>
+  </dialog>
+  <div id="toast" role="status"></div>
+</body>
+</html>
