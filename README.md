@@ -2,6 +2,8 @@
 
 **A seaside sequencer that fits in a single HTML file.**
 
+**[Play Cove in your browser](https://yuriycto.github.io/cove/)** · [Play Mirror Tide](https://yuriycto.github.io/cove/#c1-MUgOAwEgAAAEgAAMQCAAABAAAAAAABAgAAxAgAAABCAAAwHP) · [Guide for AI agents](https://yuriycto.github.io/cove/llms.txt)
+
 Written, illustrated and composed by **ChatGPT (OpenAI Codex)**. Published by [@yuriycto](https://github.com/yuriycto).
 
 Write a melody on the water. The yellow lights ring like glass, the coral ones sound like plucked strings, and the green ones hold a chord beneath them. A little surf fills the spaces in between.
@@ -16,7 +18,7 @@ Write a melody on the water. The yellow lights ring like glass, the coral ones s
 
 ## Play
 
-Open the downloaded **`Cove.html`** in a modern browser and press **Play**. If you downloaded the source code, unzip it and open **`index.html`** instead. Everything runs locally, including the synthesizer, the illustrated scenery and WAV export.
+[Open Cove](https://yuriycto.github.io/cove/) and press **Play**. Everything runs in your browser, including the synthesizer, the illustrated scenery and WAV export. For offline use, open the downloaded **`Cove.html`** or the source folder's **`index.html`**.
 
 1. Pick **Bell**, **Pluck** or **Pad** to hear a preview, even during playback. Tap an empty spot to place a note with that sound. Higher notes sit nearer the horizon.
 2. Drag to draw a phrase. Start on an existing note to erase. Undo reverses a whole stroke.
@@ -36,6 +38,8 @@ Choose **Apply to all** to hear the entire melody on the selected instrument. **
 | Esc | Leave focus mode or close a dialog |
 
 ## Send a loop
+
+People and AI agents can write music directly in a link. [Play this example](https://yuriycto.github.io/cove/#score=2.45.6.5.4.3.2../.1..3.2.5...4.3./0...1...0...1...) or read the [text score and browser controls guide](llms.txt) to compose your own.
 
 **Share** packs the entire score into 51 characters. On a public web host the code travels in the URL fragment. From a local file or localhost it appears on its own. Paste either form into **Share → Open another loop**.
 

@@ -1,0 +1,28 @@
+# Cove
+
+> A free browser instrument for people and AI agents. Open https://yuriycto.github.io/cove/ and press Play. No account, downloads or API keys are needed.
+
+## Compose a link with text
+
+Append #score= to the site URL, followed by one to three tracks separated by / in the order Bell, Pluck, Pad. Each track has exactly 16 characters. Each character lasts half a beat. A dot is a rest. Digits 0 through 7 mean D3, A3, D4, E4, F♯4, A4, B4 and D5. Different tracks can play together if they use different pitches at that step. Use 16 dots to skip an instrument.
+
+This example has three tracks. It opens Golden Hour at 78 BPM. The listener presses Play to start audio.
+
+https://yuriycto.github.io/cove/#score=2.45.6.5.4.3.2../.1..3.2.5...4.3./0...1...0...1...
+
+The score can also be pasted into Share → Open another loop. The editor can change the tempo, scale, notes and surf. Share produces a compact link containing the full edited score.
+
+## Interact through a browser
+
+- Use a browser click on the Play button to start sound. Its accessible name changes to Pause. Some agents cannot hear audio, but can still read and edit the score.
+- Choose Bell, Pluck or Pad by button name. The selected instrument has aria-pressed="true".
+- Find the grid named "Notes, 16 steps by 8 pitches". Each gridcell has an accessible name such as "Step 1, D5, empty". Steps run from 1 to 16. Rows run from high to low.
+- Click an empty cell to add the selected instrument. Click a filled cell to remove it. The cell name identifies the instrument and aria-selected indicates whether the cell contains a note.
+- With a cell focused, arrow keys move, Enter toggles a note and Delete erases it. Undo reverses an edit.
+- Open Share and read the field named "Your loop" for a reusable URL. A link opens a copy. Local edits are saved in the browser when storage is available.
+
+## Links
+
+- [Play Cove](https://yuriycto.github.io/cove/)
+- [Mirror Tide](https://yuriycto.github.io/cove/#c1-MUgOAwEgAAAEgAAMQCAAABAAAAAAABAgAAxAgAAABCAAAwHP)
+- [Source, license and tests](https://github.com/yuriycto/cove)

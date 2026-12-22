@@ -79,6 +79,25 @@ test('play, pause, restart, focus mode and all four scenes', async t => {
   }
 });
 
+test('browser agents can edit a directly focused gridcell and share the result', async t => {
+  const page = await open(t, {}, app + '#score=2.45.6.5.4.3.2..');
+  const cell = page.getByRole('gridcell', { name: /^Step 1, D5,/ });
+  const empty = page.getByRole('gridcell', { name: 'Step 1, D5, empty' });
+  assert.equal(await empty.count(), 1);
+  await page.getByRole('button', { name: 'Pad', exact: true }).click();
+  await cell.press('Enter');
+  assert.equal(await cell.getAttribute('aria-label'), 'Step 1, D5, pad');
+  await cell.evaluate(el => el.click());
+  assert.equal(await empty.count(), 1);
+  await cell.click();
+  assert.equal(await cell.getAttribute('aria-selected'), 'true');
+  await page.getByRole('button', { name: 'Share', exact: true }).click();
+  const shared = decode(await page.getByRole('textbox', { name: 'Your loop' }).inputValue());
+  assert.equal(shared.cells[7], 'pad');
+  assert.equal(shared.cells[2], 'bell');
+  assert.equal(shared.cells[4], null);
+});
+
 test('each instrument is audible during playback, even on an empty grid', async t => {
   const page = await open(t);
   // Tap the actual master output. With no notes or surf any energy here

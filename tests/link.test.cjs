@@ -15,6 +15,27 @@ test('c1 links stay readable across releases and exclude listener volume', () =>
   assert.deepEqual(decode('#' + fixture), score);
 });
 
+test('the agent guide example plays three tracks and converts to a compact link', () => {
+  const guide = fs.readFileSync(require.resolve('../llms.txt'), 'utf8');
+  const example = guide.split(/\r?\n/).find(line => line.startsWith('https://yuriycto.github.io/cove/#score='));
+  const loop = decode(new URL(example).hash);
+  assert.equal(loop.cells.filter(Boolean).length, 18);
+  assert.equal(loop.cells[0], 'pad');
+  assert.equal(loop.cells[2], 'bell');
+  assert.equal(loop.cells[9], 'pluck');
+  assert.deepEqual(decode(encode(loop)), loop);
+  assert.equal(decode('score=7...............').cells[7], 'bell');
+  assert.equal(decode('score=................/...............4').cells[124], 'pluck');
+});
+
+test('text scores reject collisions, out-of-range notes and incomplete tracks', () => {
+  const track = '2.45.6.5.4.3.2..';
+  for (const bad of [track + '/' + track, '8...............', track.slice(1), track + '0',
+    '................'.repeat(4), Array(4).fill('................').join('/'), track + '/']) {
+    assert.equal(decode('#score=' + bad), null);
+  }
+});
+
 test('all voices round-trip at every cell, including minimum and maximum settings', () => {
   const scales = ['D major', 'F major', 'E minor', 'C minor'];
   const voices = [null, 'bell', 'pluck', 'pad'];

@@ -324,6 +324,17 @@
   $('grid').addEventListener('lostpointercapture', event => {
     if (event.pointerId === stroke?.id) finishStroke();
   });
+  // Assistive technology and browser agents can focus any cell directly.
+  $('grid').addEventListener('focusin', event => {
+    if (event.target.matches('.cell')) moveFocus(Number(event.target.dataset.index), false);
+  });
+  $('grid').addEventListener('click', event => {
+    // Mouse and touch already painted the note on pointerdown.
+    if (event.detail !== 0 || stroke || !event.target.matches('.cell')) return;
+    const index = Number(event.target.dataset.index);
+    moveFocus(index, true);
+    edit(() => mark(index, state.cells[index] ? null : brush));
+  });
   $('grid').addEventListener('keydown', event => {
     if (stroke) return;
     const x = Math.floor(cursor / 8), y = cursor % 8;
@@ -528,7 +539,7 @@
     event.preventDefault();
     const loop = CoveLink.decode($('incoming').value.trim().split('#').pop());
     if (!loop) {
-      $('share-error').textContent = 'Check the link or code. A complete Cove code begins with c1-.';
+      $('share-error').textContent = 'Check the link or code. Use a c1- code or a score with 16 steps per track.';
       return;
     }
     const changed = openLoop(loop, true);
